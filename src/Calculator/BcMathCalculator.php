@@ -112,15 +112,7 @@ class BcMathCalculator implements Calculator {
 			throw new \InvalidArgumentException( 'Division by zero' );
 		}
 
-		$result = \bcdiv( $number->get_value(), $divisor->get_value(), $this->scale );
-
-		// @codeCoverageIgnoreStart
-		if ( null === $result ) {
-			throw new \InvalidArgumentException( 'Division by zero' );
-		}
-		// @codeCoverageIgnore
-
-		return self::number( $result );
+		return self::number( \bcdiv( $number->get_value(), $divisor->get_value(), $this->scale ) );
 	}
 
 	/**
